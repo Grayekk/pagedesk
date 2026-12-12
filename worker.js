@@ -1,5 +1,5 @@
 /*
-  OwnPDF – worker.js: ciężka praca poza wątkiem strony (składanie PDF, dzielenie, ZIP, konwersje).
+  PageDesk – worker.js: ciężka praca poza wątkiem strony (składanie PDF, dzielenie, ZIP, konwersje).
   Pliki użytkownika trafiają tu tylko z karty przeglądarki (postMessage) i nigdy nie wychodzą do sieci.
   Protokół: { id, cmd, args } → { id, ok: true, result } | { id, ok: false, error: { code, message } } | { id, progress }
 */

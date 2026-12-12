@@ -31,5 +31,5 @@ export function serve(port = 0) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === normalize(process.argv[1])) {
   const { url } = await serve(+process.argv[2] || 8080);
-  console.log('OwnPDF: ' + url);
+  console.log('PageDesk: ' + url);
 }

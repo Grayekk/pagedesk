@@ -1,5 +1,5 @@
 /*
-  OwnPDF – app.js: interfejs stołu roboczego.
+  PageDesk – app.js: interfejs stołu roboczego.
   Pliki użytkownika: odczyt z dysku/schowka → pdf.js (miniatury, w jego Workerze) i worker.js (pdf-lib) → pobranie.
   Żadnych zapytań sieciowych z plikami użytkownika.
 */

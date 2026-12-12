@@ -1,8 +1,8 @@
 {
-  "name": "ownpdf",
-  "version": "1.0.0",
+  "name": "pagedesk",
+  "version": "1.1.0",
   "private": true,
-  "description": "OwnPDF – darmowe narzędzia PDF działające w 100% lokalnie w przeglądarce. Narzędzia deweloperskie i testy (nic z node_modules nie trafia na stronę – biblioteki strony są w vendor/).",
+  "description": "PageDesk – darmowe narzędzia PDF działające w 100% lokalnie w przeglądarce. Narzędzia deweloperskie i testy (nic z node_modules nie trafia na stronę – biblioteki strony są w vendor/).",
   "license": "MIT",
   "scripts": {
     "test": "node --test \"test/*.test.js\"",

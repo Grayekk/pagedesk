@@ -2,6 +2,12 @@
 
 Wszystkie istotne zmiany w tym projekcie. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [Semantic Versioning](https://semver.org/lang/pl/).
 
+## [1.1.0] - 2026-12-12
+
+### Zmienione
+- Zmiana nazwy z OwnPDF na PageDesk. Nowy adres: https://grayekk.github.io/pagedesk/ (stary adres przekierowuje). Ustawienia i pobrany silnik LibreOffice zostają.
+- Domyślna nazwa pobieranego pliku kończy się teraz na „-pagedesk” zamiast „-ownpdf”.
+
 ## [1.0.0] - 2026-12-03
 
 ### Dodane
@@ -33,4 +39,5 @@ Wszystkie istotne zmiany w tym projekcie. Format: [Keep a Changelog](https://kee
   - Strony docelowe: połącz PDF, podziel PDF, Word na PDF, JPG na PDF, PDF na JPG.
 - Testy: `node --test` na prawdziwych PDF-ach i dokumentach Office oraz testy w przeglądarce (Playwright), w tym pełny test dokładnej konwersji.
 
-[1.0.0]: https://github.com/Grayekk/ownpdf/releases/tag/v1.0.0
+[1.1.0]: https://github.com/Grayekk/pagedesk/releases/tag/v1.1.0
+[1.0.0]: https://github.com/Grayekk/pagedesk/releases/tag/v1.0.0

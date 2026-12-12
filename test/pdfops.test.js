@@ -54,11 +54,11 @@ test('pusta strona: rozmiar jak sąsiednia albo A4', async () => {
   assert.deepEqual(await pageTexts(out), ['B 1', '', '']);
 });
 
-test('metadane domyślne OwnPDF, a „strip” = brak słownika Info', async () => {
+test('metadane domyślne PageDesk, a „strip” = brak słownika Info', async () => {
   const s = await sources();
   const out = await Ops.buildPdf(PDFLib, { sources: s, pages: [pg('a', 0)] });
   const d1 = await PDFLib.PDFDocument.load(out, { updateMetadata: false });
-  assert.equal(d1.getProducer(), 'OwnPDF (pdf-lib)');
+  assert.equal(d1.getProducer(), 'PageDesk (pdf-lib)');
   const stripped = await Ops.buildPdf(PDFLib, { sources: s, pages: [pg('a', 0)], meta: { strip: true } });
   const d2 = await PDFLib.PDFDocument.load(stripped, { updateMetadata: false });
   assert.equal(d2.getProducer(), undefined);

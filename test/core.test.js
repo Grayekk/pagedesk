@@ -35,11 +35,11 @@ test('sanitizeFileName: usuwa znaki zabronione, zostawia polskie litery', () => 
   assert.equal(C.sanitizeFileName('zażółć\ngęślą'), 'zażółć-gęślą');
 });
 
-test('outputFileName: nazwa pierwszego pliku + „-ownpdf”', () => {
-  assert.equal(C.outputFileName('Umowa najmu.pdf'), 'Umowa najmu-ownpdf.pdf');
-  assert.equal(C.outputFileName('IMG_2041.JPG'), 'IMG_2041-ownpdf.pdf');
-  assert.equal(C.outputFileName(''), 'dokument-ownpdf.pdf');
-  assert.equal(C.outputFileName('???.pdf'), 'dokument-ownpdf.pdf', 'same znaki zabronione → nazwa domyślna');
+test('outputFileName: nazwa pierwszego pliku + „-pagedesk”', () => {
+  assert.equal(C.outputFileName('Umowa najmu.pdf'), 'Umowa najmu-pagedesk.pdf');
+  assert.equal(C.outputFileName('IMG_2041.JPG'), 'IMG_2041-pagedesk.pdf');
+  assert.equal(C.outputFileName(''), 'dokument-pagedesk.pdf');
+  assert.equal(C.outputFileName('???.pdf'), 'dokument-pagedesk.pdf', 'same znaki zabronione → nazwa domyślna');
 });
 
 test('ensureExt: dopisuje .pdf tylko gdy go brak', () => {

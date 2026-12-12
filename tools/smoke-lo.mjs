@@ -1,6 +1,6 @@
 // Test dokładnej konwersji (LibreOffice WASM) w prawdziwej przeglądarce – od izolacji strony po pracę offline.
 // Pobiera silnik z unpkg (~150 MB), więc nie jest częścią zwykłego `npm run smoke`.
-// Użycie: node tools/smoke-lo.mjs [adres]   (bez adresu – lokalny serwer; np. https://grayekk.github.io/ownpdf/)
+// Użycie: node tools/smoke-lo.mjs [adres]   (bez adresu – lokalny serwer; np. https://grayekk.github.io/pagedesk/)
 import { chromium } from 'playwright-core';
 import { createRequire } from 'node:module';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';

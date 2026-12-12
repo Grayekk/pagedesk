@@ -1,21 +1,23 @@
 <p align="center">
-  <img src="icons/icon-192.png" width="120" alt="OwnPDF">
+  <img src="icons/icon-192.png" width="120" alt="PageDesk">
 </p>
 
-<h1 align="center">OwnPDF – narzędzia PDF, które nie wysyłają Twoich plików</h1>
+<h1 align="center">PageDesk – narzędzia PDF, które nie wysyłają Twoich plików</h1>
+
+<p align="center"><i>Wcześniej znane jako OwnPDF · Formerly known as OwnPDF</i></p>
 
 <p align="center">
-  <a href="https://grayekk.github.io/ownpdf/?lang=pl"><b>🇵🇱 Otwórz po polsku</b></a>
+  <a href="https://grayekk.github.io/pagedesk/?lang=pl"><b>🇵🇱 Otwórz po polsku</b></a>
   &nbsp;·&nbsp;
-  <a href="https://grayekk.github.io/ownpdf/?lang=en"><b>🇬🇧 Open in English</b></a>
+  <a href="https://grayekk.github.io/pagedesk/?lang=en"><b>🇬🇧 Open in English</b></a>
 </p>
 
 <p align="center"><a href="#-polski">Polski</a> · <a href="#-english">English</a></p>
 
 <!-- TODO: zrzuty ekranu – wrzuć do docs/ i odkomentuj:
 <p align="center">
-  <img src="docs/screenshot-desktop.png" width="720" alt="OwnPDF na komputerze">
-  <img src="docs/screenshot-mobile.png" width="240" alt="OwnPDF na telefonie">
+  <img src="docs/screenshot-desktop.png" width="720" alt="PageDesk na komputerze">
+  <img src="docs/screenshot-mobile.png" width="240" alt="PageDesk na telefonie">
 </p>
 -->
 
@@ -80,9 +82,9 @@ Polityka bezpieczeństwa (CSP) pozwala stronie łączyć się tylko z nią samą
 ### Bez internetu i na telefonie jak aplikacja
 
 Otwórz stronę w telefonie i wybierz **Dodaj do ekranu głównego** (Safari: przycisk Udostępnij, Chrome: menu ⋮).
-OwnPDF uruchomi się na pełnym ekranie, z własną ikoną, i **działa bez internetu**: Service Worker trzyma całą aplikację w pamięci.
+PageDesk uruchomi się na pełnym ekranie, z własną ikoną, i **działa bez internetu**: Service Worker trzyma całą aplikację w pamięci.
 
-### Uczciwie: czego OwnPDF nie robi
+### Uczciwie: czego PageDesk nie robi
 
 - **Nie otwiera PDF-ów chronionych hasłem.** Zobaczysz komunikat z wyjaśnieniem; najpierw zdejmij hasło w programie, w którym je znasz.
 - **Nie kompresuje PDF-ów.** Zmniejsza tylko zdjęcia przy zamianie zdjęć na PDF.
@@ -107,7 +109,7 @@ Free PDF tools and document conversion that run **100% in your browser**: your f
 - **Private**: no uploads, no account, cookies, ads or analytics. The only network request apart from the site itself is the optional LibreOffice engine download.
 - **Accepted files**: `.pdf`, `.jpg` `.jpeg` `.png` `.webp`, `.docx`, `.xlsx` `.xlsm` `.xls` `.ods` `.csv`, `.pptx`, `.txt` (fast + exact engine) and `.odt` `.odp` `.doc` `.ppt` `.rtf` (exact engine only).
 - **Offline & installable** via *Add to Home Screen*.
-- **Honest limits**: OwnPDF does not open password-protected PDFs, compress PDFs, edit PDF text or convert PDF to Word.
+- **Honest limits**: PageDesk does not open password-protected PDFs, compress PDFs, edit PDF text or convert PDF to Word.
 
 ---
 

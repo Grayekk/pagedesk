@@ -30,11 +30,11 @@ for (const [size, file] of [[180, 'icons/apple-touch-icon.png'], [192, 'icons/ic
 await shot(512, 512, '<div style="width:512px;height:512px;background:#ff7a1a;display:grid;place-items:center"><img src="' + logo + '" width="400" height="400"></div>', 'icons/icon-maskable-512.png');
 
 await shot(1200, 630, `<div style="width:1200px;height:630px;box-sizing:border-box;padding:70px 80px;background:linear-gradient(135deg,#fff7ef 0%,#ffe3cc 100%);font-family:'Segoe UI',system-ui,sans-serif;color:#1d1208;display:flex;flex-direction:column;justify-content:space-between">
-  <div style="display:flex;align-items:center;gap:26px"><img src="${logo}" width="120" height="120"><span style="font-size:76px;font-weight:800;letter-spacing:-1px">OwnPDF</span></div>
+  <div style="display:flex;align-items:center;gap:26px"><img src="${logo}" width="120" height="120"><span style="font-size:76px;font-weight:800;letter-spacing:-1px">PageDesk</span></div>
   <div>
     <div style="font-size:58px;font-weight:800;line-height:1.1;letter-spacing:-.5px">Połącz, podziel i przekształć PDF<br>— w 100% w przeglądarce</div>
     <div style="margin-top:26px;font-size:30px;color:#5c4636">Pliki nie opuszczają urządzenia · bez konta · bez limitów · offline</div>
   </div>
-  <div style="font-size:26px;font-weight:700;color:#b8430a">grayekk.github.io/ownpdf</div>
+  <div style="font-size:26px;font-weight:700;color:#b8430a">grayekk.github.io/pagedesk</div>
 </div>`, 'og.png');
 await browser.close();

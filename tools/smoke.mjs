@@ -75,13 +75,13 @@ try {
   ok(await page.locator('#grid .tile').count() === 5, 'dwa PDF-y → 5 miniatur');
   ok(await page.locator('#files .chip').count() === 2, 'lista plików: 2 pliki z kolorami');
   ok(/5<\/b> stron · <b>2<\/b> pliki/.test(await page.locator('#status-t').innerHTML()), 'pasek stanu: 5 stron · 2 pliki');
-  ok(await page.inputValue('#out-name') === 'Umowa najmu-ownpdf.pdf', 'domyślna nazwa: pierwszy plik + -ownpdf');
+  ok(await page.inputValue('#out-name') === 'Umowa najmu-pagedesk.pdf', 'domyślna nazwa: pierwszy plik + -pagedesk');
   const colors = await page.$$eval('#grid .tile', els => [...new Set(els.map(e => e.style.getPropertyValue('--c')))]);
   ok(colors.length === 2, 'strony z różnych plików mają różne kolory');
 
   // pobranie całości
   let r = await downloadTexts(page, '#dl-all');
-  ok(r.name === 'Umowa najmu-ownpdf.pdf' && r.texts.join('|') === 'A 1|A 2|A 3|B 1|B 2', 'pobranie: połączony PDF w kolejności stołu');
+  ok(r.name === 'Umowa najmu-pagedesk.pdf' && r.texts.join('|') === 'A 1|A 2|A 3|B 1|B 2', 'pobranie: połączony PDF w kolejności stołu');
 
   // zaznaczanie: klik, Ctrl, Shift
   const tile = i => page.locator('#grid .tile').nth(i);
@@ -171,7 +171,7 @@ try {
   let [dl] = await Promise.all([page.waitForEvent('download'), page.click('#split-go')]);
   const zip = await JSZip.loadAsync(await readFile(await dl.path()));
   const names = Object.keys(zip.files).sort();
-  ok(/\.zip$/.test(dl.suggestedFilename()) && names.length === 2 && names[0] === 'Umowa najmu-ownpdf-1-3.pdf', 'podział: ZIP z 2 plikami (' + names.join(', ') + ')');
+  ok(/\.zip$/.test(dl.suggestedFilename()) && names.length === 2 && names[0] === 'Umowa najmu-pagedesk-1-3.pdf', 'podział: ZIP z 2 plikami (' + names.join(', ') + ')');
   ok((await H.pageTexts(await zip.file(names[0]).async('uint8array'))).join('|') === 'A 1|A 1|', 'podział: pierwszy plik ma strony 1–3 (A 1, jej duplikat, pusta)');
   await page.check('input[name=split][value=every]', { force: true });
   await page.fill('#split-n', '7');
@@ -392,7 +392,7 @@ try {
   const nOff = await of.locator('#grid .tile').count();
   await thumbsDone(of, Math.min(nOff, 6));
   ok(nOff >= 7, 'strony z trzech dokumentów na stole: ' + nOff);
-  ok(await of.inputValue('#out-name') === 'Umowa najmu-ownpdf.pdf', 'nazwa wyniku z pierwszego dokumentu');
+  ok(await of.inputValue('#out-name') === 'Umowa najmu-pagedesk.pdf', 'nazwa wyniku z pierwszego dokumentu');
   const [dlO] = await Promise.all([of.waitForEvent('download'), of.click('#dl-all')]);
   const oTexts = await H.pageTexts(await readFile(await dlO.path()));
   const oAll = oTexts.join('\n');

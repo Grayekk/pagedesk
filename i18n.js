@@ -1,13 +1,13 @@
 /*
-  OwnPDF – i18n.js: tłumaczenia.
+  PageDesk – i18n.js: tłumaczenia.
   EN – teksty elementów strony po angielsku (polskie są w index.html, klucze w atrybutach data-i18n*).
   M  – komunikaty z kodu: [polski, angielski]; {n}, {name} itd. są podstawiane w app.js.
 */
 window.OwnPDFI18n = {
   EN: {
-    title: 'Merge PDF, split PDF, Word to PDF – free, no uploads | OwnPDF',
+    title: 'Merge PDF, split PDF, Word to PDF – free, no uploads | PageDesk',
     desc: 'Free PDF tools that run 100% in your browser: merge and split PDF, rotate and delete pages, images to PDF, Word and Excel to PDF, page numbers, watermark. Your files never leave your device – no account, limits or ads.',
-    skip: 'Skip to the workbench', homeLabel: 'OwnPDF – home', keysLabel: 'Keyboard shortcuts',
+    skip: 'Skip to the workbench', homeLabel: 'PageDesk – home', keysLabel: 'Keyboard shortcuts',
     kicker: 'Free · no account · no limits · works offline',
     h1: 'PDF tools where <em>your PDF stays with you</em>',
     lead: 'Drop PDFs, photos and Office documents onto one workbench, arrange the pages however you like and download the result. Everything happens in your browser – your files are never uploaded.',
@@ -30,9 +30,9 @@ window.OwnPDFI18n = {
     tImg: 'Images → PDF', tImgS: 'JPG, PNG, WebP, phone scans', tPdfImg: 'PDF → images', tPdfImgS: 'JPG or PNG, up to 300 DPI',
     tOffice: 'Word/Excel → PDF', tOfficeS: 'DOCX, XLSX, PPTX, ODT…', tNum: 'Page numbers', tNumS: '“Page 1 of 10”, any language',
     tWm: 'Watermark', tWmS: 'e.g. “COPY – for viewing only”',
-    whyH: 'Why OwnPDF',
+    whyH: 'Why PageDesk',
     why1H: 'Your files never leave your device', why1P: 'Contracts, tax returns, ID scans, bank statements – your browser processes everything. There is no server to send anything to.',
-    why2H: 'Check it yourself: airplane mode', why2P: 'Open OwnPDF, switch on airplane mode and keep merging, splitting and rotating. It works because nothing has to go over the internet.',
+    why2H: 'Check it yourself: airplane mode', why2P: 'Open PageDesk, switch on airplane mode and keep merging, splitting and rotating. It works because nothing has to go over the internet.',
     why3H: 'No accounts, limits or ads', why3P: 'No paid plans, no file or page limits, no “free version” watermarks, no ads and no analytics.',
     footFree: 'free and open source (MIT)', footSrc: 'source code', footBy: 'Made by',
     prev: 'Previous page', next: 'Next page', close: 'Close',
@@ -78,12 +78,12 @@ window.OwnPDFI18n = {
     faqH: 'Frequently asked questions',
     faq1q: "No. Merging, splitting, conversions, page numbers and watermarks are done by your browser. The site has no server that could receive files, and its security policy (CSP) blocks connections to other addresses. The only exception is a one-time download of the LibreOffice program itself for exact conversion – your documents never leave the device.", faq1a: undefined,
     faq2q: "There are two engines. The fast one works instantly: DOCX is converted by a WebAssembly module, sheets and slides by our own simplified layout. The layout may differ from the original, so every file has a “Looks wrong? Exact conversion” button. The exact one uses LibreOffice compiled to WebAssembly: the first time it downloads about 150 MB (about 250 MB unpacked in browser storage), then it works offline. ODT, ODP, RTF, DOC and PPT are handled by the exact engine only.", faq2a: undefined,
-    faq3q: "OwnPDF does not crack or remove passwords. If a file is protected you will see a message. Open it in a PDF viewer, enter the password and save a copy without one (e.g. “Print → Save as PDF”), then add that copy here.", faq3a: undefined,
+    faq3q: "PageDesk does not crack or remove passwords. If a file is protected you will see a message. Open it in a PDF viewer, enter the password and save a copy without one (e.g. “Print → Save as PDF”), then add that copy here.", faq3a: undefined,
     faq4q: "Not in version 1. You can, however, shrink photos when turning them into a PDF (“high” or “medium” quality – with an estimated file size).", faq4a: undefined,
-    faq5q: "No. OwnPDF arranges, merges and converts whole pages, but it does not change the text inside a PDF and does not convert PDF to Word. Honestly: browser tools that promise this usually break the document layout.", faq5a: undefined,
-    faq6q: "Yes. On a phone thumbnails are shown in 2–3 columns, you drag a page after a long press, and actions are on the bottom bar. Choose “Add to Home Screen” and OwnPDF opens like an app and works in airplane mode. Exact conversion needs 1–2 GB of memory, so it may fail on weaker phones.", faq6a: undefined,
+    faq5q: "No. PageDesk arranges, merges and converts whole pages, but it does not change the text inside a PDF and does not convert PDF to Word. Honestly: browser tools that promise this usually break the document layout.", faq5a: undefined,
+    faq6q: "Yes. On a phone thumbnails are shown in 2–3 columns, you drag a page after a long press, and actions are on the bottom bar. Choose “Add to Home Screen” and PageDesk opens like an app and works in airplane mode. Exact conversion needs 1–2 GB of memory, so it may fail on weaker phones.", faq6a: undefined,
     faq7q: "No. The only limit is your device’s memory – files with several hundred pages work smoothly because thumbnails are rendered progressively and the heavy work happens in the background (a Web Worker).", faq7a: undefined,
-    faq8q: "OwnPDF is free and open source (MIT licence), with no ads or analytics. The code and the licences of all libraries are on GitHub.", faq8a: undefined,
+    faq8q: "PageDesk is free and open source (MIT licence), with no ads or analytics. The code and the licences of all libraries are on GitHub.", faq8a: undefined,
     loH: 'Exact conversion (LibreOffice)', loCancel: 'Cancel', loGo: 'Download and convert',
     metaHint: 'Metadata of the original files (author, software, edit history) is never copied. By default we only store the title and author you enter, the software name and the date.'
   },
@@ -103,7 +103,7 @@ window.OwnPDFI18n = {
     added: ['Dodano: {name}', 'Added: {name}'],
     addedN: ['Dodano plików: {n}', 'Files added: {n}'],
     downloaded: ['Pobrano {name}', 'Downloaded {name}'],
-    unsupported: ['Nieobsługiwany plik: {name}. OwnPDF przyjmuje PDF, zdjęcia (JPG, PNG, WebP) i dokumenty Office – <a href="#formaty">lista formatów</a>.', 'Unsupported file: {name}. OwnPDF accepts PDF, images (JPG, PNG, WebP) and Office documents – <a href="#formaty">list of formats</a>.'],
+    unsupported: ['Nieobsługiwany plik: {name}. PageDesk przyjmuje PDF, zdjęcia (JPG, PNG, WebP) i dokumenty Office – <a href="#formaty">lista formatów</a>.', 'Unsupported file: {name}. PageDesk accepts PDF, images (JPG, PNG, WebP) and Office documents – <a href="#formaty">list of formats</a>.'],
     converting: ['Konwertuję {name}…', 'Converting {name}…'],
     officeTagFast: ['z {fmt} – szybka konwersja', 'from {fmt} – fast conversion'],
     officeTagFastT: ['Przekształcone w przeglądarce szybkim silnikiem – układ może się różnić od oryginału.', 'Converted in the browser by the fast engine – the layout may differ from the original.'],
@@ -146,8 +146,8 @@ window.OwnPDFI18n = {
     'ow_slides-vertical-text': ['pionowy tekst jest poziomo', 'vertical text is shown horizontally'],
     'ow_slides-shapes': ['nietypowe kształty narysowaliśmy jako prostokąty', 'unusual shapes are drawn as rectangles'],
     'ow_slides-shape-error': ['części kształtów nie udało się narysować', 'some shapes could not be drawn'],
-    password: ['<b>{name}</b> jest zabezpieczony hasłem. OwnPDF nie zdejmuje haseł – otwórz plik w przeglądarce PDF, wpisz hasło i zapisz go (lub „drukuj do PDF”) bez hasła, a potem dodaj go tutaj.', '<b>{name}</b> is password protected. OwnPDF does not remove passwords – open the file in a PDF viewer, enter the password and save (or “print to PDF”) a copy without one, then add it here.'],
-    restricted: ['<b>{name}</b> ma ograniczenia (hasło właściciela blokujące zmiany). OwnPDF ich nie zdejmuje – zapisz kopię bez zabezpieczeń („drukuj do PDF”) i dodaj ją ponownie.', '<b>{name}</b> has restrictions (an owner password that blocks changes). OwnPDF does not remove them – save an unprotected copy (“print to PDF”) and add it again.'],
+    password: ['<b>{name}</b> jest zabezpieczony hasłem. PageDesk nie zdejmuje haseł – otwórz plik w przeglądarce PDF, wpisz hasło i zapisz go (lub „drukuj do PDF”) bez hasła, a potem dodaj go tutaj.', '<b>{name}</b> is password protected. PageDesk does not remove passwords – open the file in a PDF viewer, enter the password and save (or “print to PDF”) a copy without one, then add it here.'],
+    restricted: ['<b>{name}</b> ma ograniczenia (hasło właściciela blokujące zmiany). PageDesk ich nie zdejmuje – zapisz kopię bez zabezpieczeń („drukuj do PDF”) i dodaj ją ponownie.', '<b>{name}</b> has restrictions (an owner password that blocks changes). PageDesk does not remove them – save an unprotected copy (“print to PDF”) and add it again.'],
     broken: ['Nie udało się odczytać pliku <b>{name}</b> – może być uszkodzony.', 'Could not read <b>{name}</b> – the file may be damaged.'],
     emptyBench: ['Stół jest pusty – najpierw dodaj pliki.', 'The workbench is empty – add some files first.'],
     noSel: ['Najpierw zaznacz strony.', 'Select some pages first.'],
@@ -194,6 +194,6 @@ window.OwnPDFI18n = {
     yes: ['tak', 'yes'], no: ['nie', 'no'],
     wmHint: ['Wysyłasz skan dowodu? Dodaj znak wodny z celem – np. „Kopia dla [odbiorca] – tylko do weryfikacji” – wtedy trudniej użyć go gdzie indziej.', 'Sending a scan of an ID? Add a watermark stating the purpose – e.g. “Copy for [recipient] – verification only” – so it is harder to reuse elsewhere.'],
     wmHintBtn: ['Dodaj znak wodny', 'Add a watermark'],
-    swUpdated: ['Dostępna nowa wersja OwnPDF – odśwież stronę, gdy skończysz.', 'A new version of OwnPDF is available – reload when you are done.']
+    swUpdated: ['Dostępna nowa wersja PageDesk – odśwież stronę, gdy skończysz.', 'A new version of PageDesk is available – reload when you are done.']
   }
 };

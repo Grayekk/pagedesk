@@ -5,7 +5,7 @@ import { writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ROOT } from './serve.mjs';
 
-const U = 'https://grayekk.github.io/ownpdf/';
+const U = 'https://grayekk.github.io/pagedesk/';
 const PAGES = [
   { slug: 'polacz-pdf', tool: 'merge', title: 'Połącz PDF – za darmo, bez wysyłania plików', h1: 'Połącz pliki PDF w jeden',
     desc: 'Połącz kilka plików PDF w jeden w przeglądarce. Ustal kolejność stron przeciąganiem, obróć lub usuń strony. Pliki nie opuszczają urządzenia.',
@@ -35,11 +35,11 @@ for (const p of PAGES) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>${esc(p.title)} | OwnPDF</title>
+<title>${esc(p.title)} | PageDesk</title>
 <meta name="description" content="${esc(p.desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="OwnPDF">
+<meta property="og:site_name" content="PageDesk">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
@@ -51,11 +51,11 @@ for (const p of PAGES) {
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="landing">
-<header class="wrap top"><a class="brand" href="../"><img src="../logo.svg" width="36" height="36" alt="">OwnPDF</a></header>
+<header class="wrap top"><a class="brand" href="../"><img src="../logo.svg" width="36" height="36" alt="">PageDesk</a></header>
 <main class="wrap land">
   <h1>${esc(p.h1)}</h1>
   <p class="lead">${esc(p.desc)}</p>
-  <p><a class="btn primary big" href="../?tool=${p.tool}">Otwórz OwnPDF</a></p>
+  <p><a class="btn primary big" href="../?tool=${p.tool}">Otwórz PageDesk</a></p>
   <h2>Jak to zrobić</h2>
   <ol class="steps">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
   <h2>Dlaczego tutaj</h2>
@@ -67,7 +67,7 @@ for (const p of PAGES) {
   <h2>Inne narzędzia</h2>
   <ul class="others">${others}</ul>
 </main>
-<footer><div class="wrap"><span>OwnPDF · darmowy i otwarty (MIT) · <a href="https://github.com/Grayekk/ownpdf">kod źródłowy</a></span><span><a href="../?lang=en">English version</a></span></div></footer>
+<footer><div class="wrap"><span>PageDesk · darmowy i otwarty (MIT) · <a href="https://github.com/Grayekk/pagedesk">kod źródłowy</a></span><span><a href="../?lang=en">English version</a></span></div></footer>
 </body>
 </html>
 `;

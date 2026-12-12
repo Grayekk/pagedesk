@@ -1,4 +1,4 @@
-/* OwnPDF – wygląd spójny z grayekk.github.io (systemowa czcionka, zaokrąglone karty), akcent #ff7a1a.
+/* PageDesk – wygląd spójny z grayekk.github.io (systemowa czcionka, zaokrąglone karty), akcent #ff7a1a.
    #ff7a1a = kolor marki (logo, paski, tła przycisków z ciemnym tekstem). Tekst i linki: #b8430a / #ff9a4d – kontrast WCAG AA. */
 :root{
   --bg:#f8f6f3;--surface:#fff;--surface-2:#f4f0eb;--line:#e7e0d7;--text:#1b1712;--muted:#5f574d;

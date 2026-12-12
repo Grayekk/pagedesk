@@ -1,5 +1,5 @@
 /*
-  OwnPDF – sw.js: praca offline i izolacja (COOP/COEP) potrzebna silnikowi LibreOffice.
+  PageDesk – sw.js: praca offline i izolacja (COOP/COEP) potrzebna silnikowi LibreOffice.
   - Aplikacja i biblioteki z vendor/ trafiają do pamięci przy instalacji (reszta – przy pierwszym użyciu).
   - Silnik LibreOffice (soffice.wasm, soffice.data – ok. 247 MB) leży w osobnej pamięci „ownpdf-lo-…”;
     zapisuje go tam strona (lib/libreoffice.js) po pobraniu z unpkg, a tutaj tylko go podajemy pod adresem lo-engine/….
@@ -8,7 +8,7 @@
   Pliki użytkownika nigdy tu nie trafiają – Service Worker obsługuje wyłącznie pliki samej aplikacji.
 */
 'use strict';
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 const APP = 'ownpdf-app-' + VERSION;
 const LO_VERSION = '2.7.2';
 const LO = 'ownpdf-lo-' + LO_VERSION;
