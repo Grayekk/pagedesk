@@ -265,7 +265,7 @@ try {
   await ph.goto(url + '?lang=pl');
   // kolor piksela strony i (rasteryzacja jak przy miniaturze / eksporcie do obrazów)
   const pixel = (i, fx, fy) => ph.evaluate(async ([i, fx, fy]) => {
-    const O = window.OwnPDF;
+    const O = window.PageDesk;
     const cv = await O.rasterize(O.S.pages[i], { maxPx: 400 });
     const d = cv.getContext('2d').getImageData(Math.floor(cv.width * fx), Math.floor(cv.height * fy), 1, 1).data;
     return d[0] > 160 && d[1] < 90 && d[2] < 90 ? 'red' : d[2] > 150 && d[0] < 90 ? 'blue' : d[0] > 230 && d[1] > 230 && d[2] > 230 ? 'white' : [...d].slice(0, 3).join(',');
@@ -317,7 +317,7 @@ try {
     for (let i = 0; i < d.data.length; i += 4) { const v = (Math.random() * 255) | 0; d.data[i] = v; d.data[i + 1] = (i / 4000) % 255; d.data[i + 2] = 255 - v; d.data[i + 3] = 255; }
     x.putImageData(d, 0, 0);
     const b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
-    await window.OwnPDF.addFiles([new File([b], 'duze.jpg', { type: 'image/jpeg' })]);
+    await window.PageDesk.addFiles([new File([b], 'duze.jpg', { type: 'image/jpeg' })]);
   });
   await thumbsDone(ph, 1);
   const bigPdf = async q => {

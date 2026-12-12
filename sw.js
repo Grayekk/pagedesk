@@ -1,7 +1,7 @@
 /*
   PageDesk – sw.js: praca offline i izolacja (COOP/COEP) potrzebna silnikowi LibreOffice.
   - Aplikacja i biblioteki z vendor/ trafiają do pamięci przy instalacji (reszta – przy pierwszym użyciu).
-  - Silnik LibreOffice (soffice.wasm, soffice.data – ok. 247 MB) leży w osobnej pamięci „ownpdf-lo-…”;
+  - Silnik LibreOffice (soffice.wasm, soffice.data – ok. 247 MB) leży w osobnej pamięci „pagedesk-lo-…”;
     zapisuje go tam strona (lib/libreoffice.js) po pobraniu z unpkg, a tutaj tylko go podajemy pod adresem lo-engine/….
   - Do każdej odpowiedzi z naszej domeny dokładamy nagłówki Cross-Origin-Opener-Policy / -Embedder-Policy,
     bo GitHub Pages nie pozwala ich ustawić, a bez nich przeglądarka nie da SharedArrayBuffer (wątki WebAssembly).
@@ -9,9 +9,9 @@
 */
 'use strict';
 const VERSION = '1.1.0';
-const APP = 'ownpdf-app-' + VERSION;
+const APP = 'pagedesk-app-' + VERSION;
 const LO_VERSION = '2.7.2';
-const LO = 'ownpdf-lo-' + LO_VERSION;
+const LO = 'pagedesk-lo-' + LO_VERSION;
 
 const CORE = [
   './', 'index.html', 'style.css', 'app.js', 'i18n.js', 'worker.js', 'manifest.webmanifest', 'logo.svg',
@@ -40,7 +40,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) {
-      if (k.startsWith('ownpdf-') && k !== APP && k !== LO) await caches.delete(k);
+      if (k.startsWith('pagedesk-') && k !== APP && k !== LO) await caches.delete(k);
     }
     await self.clients.claim();
   })());

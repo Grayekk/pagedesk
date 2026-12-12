@@ -88,7 +88,7 @@ try { await access(join(V, 'fonts', 'OFL-Carlito.txt')); } catch (e) {
   if (!r.ok) throw new Error(CARLITO + ' → HTTP ' + r.status);
   const buf = Buffer.from(await r.arrayBuffer());
   if (createHash('sha256').update(buf).digest('hex') !== CARLITO_SHA256) throw new Error('Carlito: zła suma SHA-256');
-  const tmp = join(tmpdir(), 'ownpdf-carlito-' + Date.now());
+  const tmp = join(tmpdir(), 'pagedesk-carlito-' + Date.now());
   await mkdir(tmp, { recursive: true });
   await writeFile(join(tmp, 'c.tar.gz'), buf);
   execFileSync('tar', ['-xzf', join(tmp, 'c.tar.gz'), '-C', tmp]);

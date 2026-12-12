@@ -5,16 +5,16 @@
 */
 (function () {
   'use strict';
-  const C = window.OwnPDFCore;
-  const I = window.OwnPDFI18n;
+  const C = window.PageDeskCore;
+  const I = window.PageDeskI18n;
 
   // ============================================================ Język
   // ?lang=pl|en w adresie, potem zapamiętany wybór, potem język przeglądarki. Zmiana bez przeładowania (stół zostaje).
   let LANG = (() => {
     try {
       const u = new URLSearchParams(location.search).get('lang');
-      if (u === 'pl' || u === 'en') { localStorage.setItem('ownpdf-lang', u); return u; }
-      return localStorage.getItem('ownpdf-lang') || (/^pl/i.test(navigator.language || '') ? 'pl' : 'en');
+      if (u === 'pl' || u === 'en') { localStorage.setItem('pagedesk-lang', u); return u; }
+      return localStorage.getItem('pagedesk-lang') || (/^pl/i.test(navigator.language || '') ? 'pl' : 'en');
     } catch (e) { return 'pl'; }
   })();
   const L = () => (LANG === 'en' ? 1 : 0);
@@ -201,7 +201,7 @@
       commit(before);
       toast(added === 1 ? t('added', { name: lastName }) : t('addedN', { n: added }));
       afterAdd();
-      if (imagesAdded) document.dispatchEvent(new CustomEvent('ownpdf:images-added', { detail: { n: imagesAdded } }));
+      if (imagesAdded) document.dispatchEvent(new CustomEvent('pagedesk:images-added', { detail: { n: imagesAdded } }));
     }
   }
 
@@ -361,7 +361,7 @@
       exactP = new Promise((resolve, reject) => {
         const s = document.createElement('script');
         s.src = 'lib/libreoffice.js';
-        s.onload = () => resolve(window.OwnPDFExact);
+        s.onload = () => resolve(window.PageDeskExact);
         s.onerror = () => { exactP = null; reject(new Error('lib/libreoffice.js')); };
         document.head.appendChild(s);
       });
@@ -540,7 +540,7 @@
     renderSelection();
     $('undo').disabled = !S.undo.length;
     $('redo').disabled = !S.redo.length;
-    document.dispatchEvent(new CustomEvent('ownpdf:render'));
+    document.dispatchEvent(new CustomEvent('pagedesk:render'));
   }
 
   function makeTile(p) {
@@ -641,7 +641,7 @@
     document.body.classList.toggle('sel-on', n > 0);
     $('selbar-n').textContent = t('selbar', { n });
     renderStatus();
-    document.dispatchEvent(new CustomEvent('ownpdf:sel'));
+    document.dispatchEvent(new CustomEvent('pagedesk:sel'));
   }
 
   function renderStatus() {
@@ -1186,8 +1186,8 @@
   $('split-go').addEventListener('click', doSplit);
   $('extract-go').addEventListener('click', extract);
   $('extract').addEventListener('click', extract);
-  document.addEventListener('ownpdf:render', () => renderSplit(false));
-  document.addEventListener('ownpdf:lang', () => renderSplit(false));
+  document.addEventListener('pagedesk:render', () => renderSplit(false));
+  document.addEventListener('pagedesk:lang', () => renderSplit(false));
 
   // ============================================================ Zdjęcia → PDF (ustawienia stron ze zdjęciami)
   const radio = name => (document.querySelector('input[name=' + name + ']:checked') || {}).value;
@@ -1204,8 +1204,8 @@
     S.img = { page: radio('imgpage'), orient: radio('imgorient'), margin: radio('imgmargin'), quality: radio('imgquality') };
     render(); // miniatury stron ze zdjęciami pokazują nowy układ
   }));
-  document.addEventListener('ownpdf:render', renderImgPanel);
-  document.addEventListener('ownpdf:lang', renderImgPanel);
+  document.addEventListener('pagedesk:render', renderImgPanel);
+  document.addEventListener('pagedesk:lang', renderImgPanel);
 
   // ============================================================ PDF → obrazy
   async function toImages() {
@@ -1290,7 +1290,7 @@
     const p = S.pages[i];
     let cv;
     try {
-      await document.fonts.load('20px "OwnPDF Noto"');
+      await document.fonts.load('20px "PageDesk Noto"');
       cv = await rasterize(p, { maxPx: 560 });
     } catch (e) { console.warn(e); return; }
     if (token !== pvToken) return;
@@ -1302,13 +1302,13 @@
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.fillStyle = color;
-      ctx.font = size * k + 'px "OwnPDF Noto", sans-serif';
+      ctx.font = size * k + 'px "PageDesk Noto", sans-serif';
       ctx.translate(vx * k, (vis.h - vy) * k);
       ctx.rotate((-angle * Math.PI) / 180);
       ctx.fillText(text, 0, 0);
       ctx.restore();
     };
-    const width = (text, size) => { ctx.font = size + 'px "OwnPDF Noto", sans-serif'; return ctx.measureText(text).width; };
+    const width = (text, size) => { ctx.font = size + 'px "PageDesk Noto", sans-serif'; return ctx.measureText(text).width; };
     const wmHere = wmOn && (S.wm.scope !== 'sel' || S.sel.has(p.uid));
     if (wmHere) {
       const text = S.wm.text.replace(/\s+/g, ' ').trim();
@@ -1345,12 +1345,12 @@
     if ($('wm-on').checked && !$('wm-text').value.trim()) { $('wm-text').value = C.watermarkSuggestion(LANG); readExtras(); renderExtras(); }
     if ($('wm-on').checked) { $('wm-text').focus(); $('wm-text').select(); }
   });
-  document.addEventListener('ownpdf:sel', renderExtras); // także po render() – zaznaczenie zmienia podgląd i opis
-  document.addEventListener('ownpdf:lang', renderExtras);
+  document.addEventListener('pagedesk:sel', renderExtras); // także po render() – zaznaczenie zmienia podgląd i opis
+  document.addEventListener('pagedesk:lang', renderExtras);
 
   // skan dokumentu tożsamości → podpowiedź znaku wodnego (raz na sesję)
   let wmHinted = false;
-  document.addEventListener('ownpdf:images-added', () => {
+  document.addEventListener('pagedesk:images-added', () => {
     if (wmHinted || S.wm) return;
     wmHinted = true;
     notice(esc(t('wmHint')), 'info', [{
@@ -1494,12 +1494,12 @@
     const md = document.querySelector('meta[name=description]');
     if (md) md.setAttribute('content', en ? I.EN.desc : PL.desc);
     if (S.pages.length) render();
-    document.dispatchEvent(new CustomEvent('ownpdf:lang'));
+    document.dispatchEvent(new CustomEvent('pagedesk:lang'));
   }
   $$('.lang a').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     LANG = a.dataset.l;
-    try { localStorage.setItem('ownpdf-lang', LANG); } catch (err) { /* tryb prywatny */ }
+    try { localStorage.setItem('pagedesk-lang', LANG); } catch (err) { /* tryb prywatny */ }
     const u = new URL(location.href);
     u.searchParams.set('lang', LANG);
     history.replaceState(null, '', u);
@@ -1522,19 +1522,19 @@
     navigator.serviceWorker.register('sw.js').catch(e => console.warn('sw', e));
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!hadController) {
-        if (!window.crossOriginIsolated && !S.pages.length && !sessionStorage.getItem('ownpdf-coi-reload')) {
-          try { sessionStorage.setItem('ownpdf-coi-reload', '1'); } catch (e) { /* tryb prywatny */ }
+        if (!window.crossOriginIsolated && !S.pages.length && !sessionStorage.getItem('pagedesk-coi-reload')) {
+          try { sessionStorage.setItem('pagedesk-coi-reload', '1'); } catch (e) { /* tryb prywatny */ }
           location.reload();
         }
       } else notice(esc(t('swUpdated')), 'info');
     });
     try {
-      if (sessionStorage.getItem('ownpdf-reload-for-lo')) {
-        sessionStorage.removeItem('ownpdf-reload-for-lo');
+      if (sessionStorage.getItem('pagedesk-reload-for-lo')) {
+        sessionStorage.removeItem('pagedesk-reload-for-lo');
         notice(esc(t('loReady')), 'info');
       }
     } catch (e) { /* tryb prywatny */ }
   }
 
-  window.OwnPDF = { S, t, rpc, addFiles, addPdf, render, notice, toast, withBusy, saveBlob, pdfjs, PDFJS_OPTS, rasterize, selectTab, commit, snapshot, uid, lang: () => LANG };
+  window.PageDesk = { S, t, rpc, addFiles, addPdf, render, notice, toast, withBusy, saveBlob, pdfjs, PDFJS_OPTS, rasterize, selectTab, commit, snapshot, uid, lang: () => LANG };
 })();

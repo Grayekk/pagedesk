@@ -17,9 +17,9 @@ const handlers = {
   /** Dodaje plik źródłowy. PDF jest od razu parsowany (wykrycie zabezpieczeń, rozmiary stron). */
   async put({ id, source }) {
     if (source.type === 'pdf') {
-      source.doc = await OwnPDFOps.loadPdf(PDFLib, source.bytes, source.name);
+      source.doc = await PageDeskOps.loadPdf(PDFLib, source.bytes, source.name);
       sources[id] = source;
-      return { sizes: OwnPDFOps.pageSizes(source.doc) };
+      return { sizes: PageDeskOps.pageSizes(source.doc) };
     }
     sources[id] = source;
     return true;
@@ -30,14 +30,14 @@ const handlers = {
   /** Jeden PDF z listy stron. */
   async build(args) {
     const src = await withImageQuality(args.pages, args.images);
-    return OwnPDFOps.buildPdf(PDFLib, Object.assign({}, args, await stampOptions(args), { sources: src }));
+    return PageDeskOps.buildPdf(PDFLib, Object.assign({}, args, await stampOptions(args), { sources: src }));
   },
 
   /** Podział na kilka plików → jeden PDF (gdy grupa jest jedna) albo ZIP. */
   async split(args, progress) {
     const src = await withImageQuality(args.pages, args.images);
     const opts = Object.assign({}, args, await stampOptions(args), { sources: src });
-    const files = await OwnPDFOps.splitPdf(PDFLib, opts, (i, n) => progress({ step: 'pdf', i, n }));
+    const files = await PageDeskOps.splitPdf(PDFLib, opts, (i, n) => progress({ step: 'pdf', i, n }));
     if (files.length === 1) return { single: files[0] };
     return { zip: await zipFiles(files, progress) };
   },
@@ -50,12 +50,12 @@ const handlers = {
   /** Szybka konwersja dokumentu Office → { bytes (PDF), engine, warnings }. Biblioteki ładujemy dopiero przy pierwszym pliku. */
   async office({ ext, bytes, lang }) {
     need('vendor/fontkit/fontkit.umd.min.js', 'lib/xml.js', 'lib/office-fast.js');
-    const engine = OwnPDFOffice.engineFor(ext);
+    const engine = PageDeskOffice.engineFor(ext);
     if (engine === 'sheet') need('vendor/sheetjs/xlsx.full.min.js');
     if (engine === 'slides') need('vendor/jszip/jszip.min.js');
     const deps = { PDFLib, fontkit: self.fontkit, JSZip: self.JSZip, XLSX: self.XLSX, loadFont, lang };
     if (engine === 'docx') deps.docxModule = await docxModule();
-    return OwnPDFOffice.convert(deps, ext, bytes);
+    return PageDeskOffice.convert(deps, ext, bytes);
   }
 };
 
@@ -102,7 +102,7 @@ async function stampOptions(args) {
  */
 async function withImageQuality(pages, images) {
   const quality = images && images.quality;
-  const q = OwnPDFCore.IMAGE_QUALITY[quality];
+  const q = PageDeskCore.IMAGE_QUALITY[quality];
   if (!q || typeof OffscreenCanvas === 'undefined' || typeof createImageBitmap === 'undefined') return sources;
   const out = Object.assign(Object.create(null), sources);
   for (const id of new Set(pages.filter(p => !p.blank).map(p => p.src))) {
@@ -117,13 +117,13 @@ async function withImageQuality(pages, images) {
 
 async function shrink(s, q) {
   const o = s.orientation || 1;
-  const target = OwnPDFCore.scaleToMax(s.w, s.h, q.max);
+  const target = PageDeskCore.scaleToMax(s.w, s.h, q.max);
   // nie ma czego zmniejszać, a JPEG już jest lekki – zostaw oryginał
   if (target.w === s.w && s.mime === 'image/jpeg' && s.bytes.length <= s.w * s.h * q.bpp * 1.4) return s;
   const bmp = await createImageBitmap(new Blob([s.bytes], { type: s.mime }), { imageOrientation: 'from-image' });
   // Współczesne przeglądarki stosują orientację EXIF; gdyby nie (dla 5–8 widać to po wymiarach), zostawiamy ją dla PDF.
   const notApplied = o >= 5 && s.w !== s.h && bmp.width === s.w && bmp.height === s.h;
-  const d = OwnPDFCore.scaleToMax(bmp.width, bmp.height, q.max);
+  const d = PageDeskCore.scaleToMax(bmp.width, bmp.height, q.max);
   const cv = new OffscreenCanvas(d.w, d.h);
   const ctx = cv.getContext('2d');
   ctx.fillStyle = '#fff';

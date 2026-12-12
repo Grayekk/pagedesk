@@ -3,7 +3,7 @@
   EN – teksty elementów strony po angielsku (polskie są w index.html, klucze w atrybutach data-i18n*).
   M  – komunikaty z kodu: [polski, angielski]; {n}, {name} itd. są podstawiane w app.js.
 */
-window.OwnPDFI18n = {
+window.PageDeskI18n = {
   EN: {
     title: 'Merge PDF, split PDF, Word to PDF – free, no uploads | PageDesk',
     desc: 'Free PDF tools that run 100% in your browser: merge and split PDF, rotate and delete pages, images to PDF, Word and Excel to PDF, page numbers, watermark. Your files never leave your device – no account, limits or ads.',

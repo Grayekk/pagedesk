@@ -5,8 +5,8 @@ Wszystkie istotne zmiany w tym projekcie. Format: [Keep a Changelog](https://kee
 ## [1.1.0] - 2026-12-12
 
 ### Zmienione
-- Zmiana nazwy z OwnPDF na PageDesk. Nowy adres: https://grayekk.github.io/pagedesk/ (stary adres przekierowuje). Ustawienia i pobrany silnik LibreOffice zostają.
-- Domyślna nazwa pobieranego pliku kończy się teraz na „-pagedesk” zamiast „-ownpdf”.
+- Nowa nazwa aplikacji: PageDesk. Nowy adres: https://grayekk.github.io/pagedesk/.
+- Domyślna nazwa pobieranego pliku kończy się na „-pagedesk”.
 
 ## [1.0.0] - 2026-12-03
 

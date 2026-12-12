@@ -4,8 +4,6 @@
 
 <h1 align="center">PageDesk – narzędzia PDF, które nie wysyłają Twoich plików</h1>
 
-<p align="center"><i>Wcześniej znane jako OwnPDF · Formerly known as OwnPDF</i></p>
-
 <p align="center">
   <a href="https://grayekk.github.io/pagedesk/?lang=pl"><b>🇵🇱 Otwórz po polsku</b></a>
   &nbsp;·&nbsp;
